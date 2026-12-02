@@ -13,7 +13,7 @@
 | 03 | **PRISM BREAKER** | Classic Breakout | **Playable** |
 | 04 | **CYBER MAZE** | Classic Maze Chase | **Playable** |
 | 05 | **VOID INVADERS** | Classic Space Invaders | **Playable** |
-| 06 | **HEX SWEEPER** | Classic Minesweeper | Planned |
+| 06 | **HEX SWEEPER** | Classic Minesweeper | **Playable** |
 
 ### #01 — PRISM STACK
 - **Exact Classic Gameplay**: 10×20 playfield, 7-bag fair randomizer, Super Rotation System (SRS) wall kicks, T-Spin detection, Hold piece, Next 3 preview, Ghost piece, 500ms Lock Delay, Back-to-Back & Combo scoring, and a 20-level speed curve.

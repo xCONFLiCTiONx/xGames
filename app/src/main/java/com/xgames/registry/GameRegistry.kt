@@ -4,6 +4,7 @@ import com.xgames.core.engine.GameDefinition
 import com.xgames.core.engine.GameIconType
 import com.xgames.core.theme.XColors
 import com.xgames.games.cybermaze.CyberMazeScreen
+import com.xgames.games.hexsweeper.HexSweeperScreen
 import com.xgames.games.neonserpent.NeonSerpentScreen
 import com.xgames.games.prismbreaker.PrismBreakerScreen
 import com.xgames.games.prismstack.PrismStackScreen
@@ -82,12 +83,13 @@ object GameRegistry {
             id = "hex_sweeper",
             title = "HEX SWEEPER",
             classicInspiration = "Classic Minesweeper",
-            tagline = "Tactile illuminated tiles, sonar cascade reveals, and zero-guess logic mode.",
+            tagline = "Exact Minesweeper logic with guaranteed safe first-tap pockets, sonar cascade reveals, chord-sweeping & laser flag beacons.",
             accentColor = XColors.NeonRose,
             secondaryColor = XColors.AccentBright,
-            badge = "NEXT UP",
+            badge = "PLAYABLE · #06",
             iconType = GameIconType.HEX_SWEEPER,
-            isPlayable = false
+            isPlayable = true,
+            screen = { host -> HexSweeperScreen(host = host) }
         )
     )
 

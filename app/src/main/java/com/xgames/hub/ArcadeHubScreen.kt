@@ -173,26 +173,28 @@ fun ArcadeHubScreen(
                 )
             }
 
-            item {
-                Spacer(modifier = Modifier.height(4.dp))
-                SectionLabel("UPCOMING VAULT · BUILT TO EXPAND")
-            }
+            if (vaultGames.isNotEmpty()) {
+                item {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    SectionLabel("UPCOMING VAULT · BUILT TO EXPAND")
+                }
 
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    vaultGames.chunked(2).forEach { pair ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            pair.forEach { game ->
-                                VaultGameCard(
-                                    game = game,
-                                    modifier = Modifier.weight(1f)
-                                )
-                            }
-                            if (pair.size == 1) {
-                                Spacer(modifier = Modifier.weight(1f))
+                item {
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        vaultGames.chunked(2).forEach { pair ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                pair.forEach { game ->
+                                    VaultGameCard(
+                                        game = game,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+                                if (pair.size == 1) {
+                                    Spacer(modifier = Modifier.weight(1f))
+                                }
                             }
                         }
                     }
@@ -587,6 +589,7 @@ private fun FeaturedGameCard(
                 GameIconType.PRISM_BREAKER -> BreakerHeroArtwork(pulse = pulse, modifier = Modifier.fillMaxSize())
                 GameIconType.CYBER_MAZE -> MazeHeroArtwork(pulse = pulse, modifier = Modifier.fillMaxSize())
                 GameIconType.VOID_INVADERS -> InvadersHeroArtwork(pulse = pulse, modifier = Modifier.fillMaxSize())
+                GameIconType.HEX_SWEEPER -> SweeperHeroArtwork(pulse = pulse, modifier = Modifier.fillMaxSize())
                 else -> PrismHeroArtwork(pulse = pulse, modifier = Modifier.fillMaxSize())
             }
 
@@ -661,6 +664,7 @@ private fun FeaturedGameCard(
             "neon_serpent" -> "BEST LENGTH"
             "prism_breaker" -> "BEST STAGE"
             "cyber_maze", "void_invaders" -> "BEST WAVE"
+            "hex_sweeper" -> "BEST SECTOR"
             else -> "BEST LINES"
         }
         Row(
@@ -827,6 +831,76 @@ private fun HubFooter(totalPlays: Int) {
             fontSize = 10.sp,
             fontWeight = FontWeight.Black,
             fontFamily = FontFamily.Monospace
+        )
+    }
+}
+
+@Composable
+private fun SweeperHeroArtwork(pulse: Float, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+
+        // 5x3 Illuminated Obsidian Tile Preview Grid
+        val cols = 6
+        val rows = 3
+        val cell = 30.dp.toPx()
+        val gap = 6.dp.toPx()
+        val gridW = cols * cell + (cols - 1) * gap
+        val gridH = rows * cell + (rows - 1) * gap
+        val ox = (w - gridW) * 0.5f
+        val oy = (h - gridH) * 0.5f
+
+        for (r in 0 until rows) {
+            for (c in 0 until cols) {
+                val tx = ox + c * (cell + gap)
+                val ty = oy + r * (cell + gap)
+                val isFlag = (r == 1 && c == 4) || (r == 0 && c == 2)
+                val isRevealed = (r == 1 && c in 1..3) || (r == 2 && c in 2..3)
+                val cr = CornerRadius(6.dp.toPx(), 6.dp.toPx())
+
+                when {
+                    isFlag -> {
+                        drawRoundRect(XColors.AccentContainer, Offset(tx, ty), Size(cell, cell), cr)
+                        drawRoundRect(
+                            XColors.Accent.copy(alpha = 0.7f + pulse * 0.3f),
+                            Offset(tx, ty),
+                            Size(cell, cell),
+                            cr,
+                            style = Stroke(width = 1.6.dp.toPx())
+                        )
+                        val flag = Path().apply {
+                            moveTo(tx + cell * 0.38f, ty + cell * 0.24f)
+                            lineTo(tx + cell * 0.72f, ty + cell * 0.42f)
+                            lineTo(tx + cell * 0.38f, ty + cell * 0.58f)
+                            close()
+                        }
+                        drawPath(flag, color = XColors.Accent)
+                    }
+                    isRevealed -> {
+                        drawRoundRect(Color(0xFF0E0E13), Offset(tx, ty), Size(cell, cell), cr)
+                        drawRoundRect(XColors.NeonCyan.copy(alpha = 0.35f), Offset(tx, ty), Size(cell, cell), cr, style = Stroke(1.dp.toPx()))
+                        drawCircle(
+                            color = if (c == 3) XColors.NeonEmerald else XColors.NeonCyan,
+                            radius = 3.5.dp.toPx(),
+                            center = Offset(tx + cell * 0.5f, ty + cell * 0.5f)
+                        )
+                    }
+                    else -> {
+                        drawRoundRect(Color(0xFF22222B), Offset(tx, ty), Size(cell, cell), cr)
+                        drawRoundRect(XColors.Border, Offset(tx, ty), Size(cell, cell), cr, style = Stroke(1.dp.toPx()))
+                    }
+                }
+            }
+        }
+
+        // Expanding Sonar Radar Pulse Ring
+        val sonarR = (26f + pulse * 48f).dp.toPx()
+        drawCircle(
+            color = XColors.NeonRose.copy(alpha = (1f - pulse) * 0.55f),
+            radius = sonarR,
+            center = Offset(w * 0.46f, h * 0.52f),
+            style = Stroke(width = 2.dp.toPx())
         )
     }
 }
