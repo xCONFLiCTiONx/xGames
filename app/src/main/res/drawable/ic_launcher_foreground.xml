@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Glowing geometric prism tetromino emblem -->
+    <path
+        android:fillColor="#F38020"
+        android:pathData="M34,36 L50,36 L50,52 L34,52 Z" />
+    <path
+        android:fillColor="#FAAD3F"
+        android:pathData="M36,38 L48,38 L48,43 L36,43 Z" />
+
+    <path
+        android:fillColor="#F38020"
+        android:pathData="M52,36 L68,36 L68,52 L52,52 Z" />
+    <path
+        android:fillColor="#FAAD3F"
+        android:pathData="M54,38 L66,38 L66,43 L54,43 Z" />
+
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M52,54 L68,54 L68,70 L52,70 Z" />
+    <path
+        android:fillColor="#A5F3FC"
+        android:pathData="M54,56 L66,56 L66,61 L54,61 Z" />
+
+    <path
+        android:fillColor="#F38020"
+        android:pathData="M70,36 L74,36 L74,52 L70,52 Z" />
+    <path
+        android:fillColor="#34D399"
+        android:pathData="M34,54 L50,54 L50,70 L34,70 Z" />
+    <path
+        android:fillColor="#A7F3D0"
+        android:pathData="M36,56 L48,56 L48,61 L36,61 Z" />
+</vector>
