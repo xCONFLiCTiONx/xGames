@@ -12,7 +12,7 @@
 | 02 | **NEON SERPENT** | Classic Snake | **Playable** |
 | 03 | **PRISM BREAKER** | Classic Breakout | **Playable** |
 | 04 | **CYBER MAZE** | Classic Maze Chase | **Playable** |
-| 05 | **VOID INVADERS** | Classic Space Invaders | Planned |
+| 05 | **VOID INVADERS** | Classic Space Invaders | **Playable** |
 | 06 | **HEX SWEEPER** | Classic Minesweeper | Planned |
 
 ### #01 — PRISM STACK

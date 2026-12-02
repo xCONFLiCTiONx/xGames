@@ -7,6 +7,7 @@ import com.xgames.games.cybermaze.CyberMazeScreen
 import com.xgames.games.neonserpent.NeonSerpentScreen
 import com.xgames.games.prismbreaker.PrismBreakerScreen
 import com.xgames.games.prismstack.PrismStackScreen
+import com.xgames.games.voidinvaders.VoidInvadersScreen
 
 /**
  * Central plugin registry for all games in the xGames collection.
@@ -69,12 +70,13 @@ object GameRegistry {
             id = "void_invaders",
             title = "VOID INVADERS",
             classicInspiration = "Classic Space Invaders",
-            tagline = "Tactical orbital formations, destructible energy shields, and bass-driven waves.",
+            tagline = "Exact Space Invaders formation warfare reimagined with geometric neon fleets, destructible holographic shields & twin-ion interceptors.",
             accentColor = XColors.NeonViolet,
             secondaryColor = XColors.NeonRose,
-            badge = "NEXT UP",
+            badge = "PLAYABLE · #05",
             iconType = GameIconType.VOID_INVADERS,
-            isPlayable = false
+            isPlayable = true,
+            screen = { host -> VoidInvadersScreen(host = host) }
         ),
         GameDefinition(
             id = "hex_sweeper",
@@ -83,7 +85,7 @@ object GameRegistry {
             tagline = "Tactile illuminated tiles, sonar cascade reveals, and zero-guess logic mode.",
             accentColor = XColors.NeonRose,
             secondaryColor = XColors.AccentBright,
-            badge = "VAULT",
+            badge = "NEXT UP",
             iconType = GameIconType.HEX_SWEEPER,
             isPlayable = false
         )

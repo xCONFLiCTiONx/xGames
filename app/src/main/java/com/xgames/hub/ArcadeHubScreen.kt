@@ -586,6 +586,7 @@ private fun FeaturedGameCard(
                 GameIconType.NEON_SERPENT -> SerpentHeroArtwork(pulse = pulse, modifier = Modifier.fillMaxSize())
                 GameIconType.PRISM_BREAKER -> BreakerHeroArtwork(pulse = pulse, modifier = Modifier.fillMaxSize())
                 GameIconType.CYBER_MAZE -> MazeHeroArtwork(pulse = pulse, modifier = Modifier.fillMaxSize())
+                GameIconType.VOID_INVADERS -> InvadersHeroArtwork(pulse = pulse, modifier = Modifier.fillMaxSize())
                 else -> PrismHeroArtwork(pulse = pulse, modifier = Modifier.fillMaxSize())
             }
 
@@ -659,7 +660,7 @@ private fun FeaturedGameCard(
         val secondaryMetricLabel = when (game.id) {
             "neon_serpent" -> "BEST LENGTH"
             "prism_breaker" -> "BEST STAGE"
-            "cyber_maze" -> "BEST WAVE"
+            "cyber_maze", "void_invaders" -> "BEST WAVE"
             else -> "BEST LINES"
         }
         Row(
@@ -827,6 +828,76 @@ private fun HubFooter(totalPlays: Int) {
             fontWeight = FontWeight.Black,
             fontFamily = FontFamily.Monospace
         )
+    }
+}
+
+@Composable
+private fun InvadersHeroArtwork(pulse: Float, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+
+        // Subtle nebula bloom
+        drawCircle(
+            brush = Brush.radialGradient(
+                listOf(XColors.NeonViolet.copy(alpha = 0.24f), Color.Transparent),
+                center = Offset(w * 0.5f, h * 0.34f),
+                radius = w * 0.55f
+            ),
+            radius = w * 0.55f,
+            center = Offset(w * 0.5f, h * 0.34f)
+        )
+
+        // Formation of 5 geometric neon drones hovering
+        val driftX = (pulse - 0.5f) * 18.dp.toPx()
+        val colors = listOf(XColors.NeonViolet, XColors.NeonRose, XColors.NeonCyan)
+        for (row in 0..1) {
+            val cy = 30.dp.toPx() + row * 28.dp.toPx()
+            for (c in 0..4) {
+                val cx = w * (0.20f + c * 0.15f) + driftX
+                val col = colors[(row + c) % colors.size]
+                val s = 10.dp.toPx()
+                val drone = Path().apply {
+                    moveTo(cx, cy - s * 0.7f)
+                    lineTo(cx + s, cy + s * 0.35f)
+                    lineTo(cx, cy + s * 0.15f)
+                    lineTo(cx - s, cy + s * 0.35f)
+                    close()
+                }
+                drawPath(drone, color = col)
+                drawCircle(Color.White, radius = 2.dp.toPx(), center = Offset(cx, cy))
+            }
+        }
+
+        // Glowing plasma bolt firing upward
+        val shipX = w * 0.5f - driftX * 0.6f
+        val shipY = h - 24.dp.toPx()
+        val boltY = h * (0.64f - pulse * 0.22f)
+        drawLine(
+            color = XColors.Accent.copy(alpha = 0.45f),
+            start = Offset(shipX, boltY),
+            end = Offset(shipX, boltY + 18.dp.toPx()),
+            strokeWidth = 6.dp.toPx(),
+            cap = StrokeCap.Round
+        )
+        drawLine(
+            color = Color.White,
+            start = Offset(shipX, boltY),
+            end = Offset(shipX, boltY + 12.dp.toPx()),
+            strokeWidth = 2.2.dp.toPx(),
+            cap = StrokeCap.Round
+        )
+
+        // Obsidian Interceptor Ship at bottom
+        val ship = Path().apply {
+            moveTo(shipX, shipY - 14.dp.toPx())
+            lineTo(shipX + 16.dp.toPx(), shipY + 10.dp.toPx())
+            lineTo(shipX, shipY + 4.dp.toPx())
+            lineTo(shipX - 16.dp.toPx(), shipY + 10.dp.toPx())
+            close()
+        }
+        drawPath(ship, color = XColors.Accent)
+        drawCircle(XColors.NeonCyan, radius = 3.dp.toPx(), center = Offset(shipX, shipY - 2.dp.toPx()))
     }
 }
 
