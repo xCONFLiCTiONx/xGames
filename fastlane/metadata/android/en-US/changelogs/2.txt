@@ -1,0 +1,4 @@
+- Six complete playable classic arcade games in one offline app
+- Procedural synth audio and tuned haptic feedback
+- Dual touch gesture and tactile arcade pad controls
+- Prepared F-Droid release build configuration and Fastlane metadata

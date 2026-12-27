@@ -11,8 +11,8 @@ android {
         applicationId = "com.xgames"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
 
         vectorDrawables {
             useSupportLibrary = true
@@ -27,9 +27,16 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            // Uses local debug signing for sideload testing; replace with a local keystore for Play Store releases.
-            signingConfig = signingConfigs.getByName("debug")
+            // Leave unsigned by default for F-Droid builds; pass -PdebugSignRelease for local sideload testing.
+            if (project.hasProperty("debugSignRelease")) {
+                signingConfig = signingConfigs.getByName("debug")
+            }
         }
+    }
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
     }
 
     compileOptions {

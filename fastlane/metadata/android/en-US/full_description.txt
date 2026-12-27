@@ -1,0 +1,17 @@
+xGames is a modular, ad-free, 100% offline Android arcade collection that reimagines six timeless classic games with luminous dark-obsidian visuals, particle physics, procedural synth audio, and tuned haptics.
+
+Built natively with Kotlin and Jetpack Compose, xGames has zero ads, zero trackers, and zero network permissions.
+
+Included Games:
+- PRISM STACK (Falling Blocks): 10x20 playfield, Super Rotation System (SRS) wall kicks, 7-bag randomizer, T-Spin detection, Hold, Next 3, Ghost piece, 500ms lock delay, and 20-level speed curve.
+- NEON SERPENT (Snake): Bioluminescent plasma ribbon, magnetic pulse orbs, digest waves, and overdrive bonuses.
+- PRISM BREAKER (Breakout): Classic deflection physics, fracturing crystal bricks, multi-ball, and wide paddle power-ups.
+- CYBER MAZE (Maze Chase): Laser-etched obsidian labyrinth, 4 distinct hunter AIs, warp tunnels, and overdrive power surges.
+- VOID INVADERS (Space Invaders): Geometric neon formation fleets, destructible holographic shields, and twin-ion interceptors.
+- HEX SWEEPER (Minesweeper): Guaranteed safe first-tap pockets, sonar cascade reveals, chord-sweeping, and laser flag beacons.
+
+Key Features:
+- 100% offline with local high-score persistence
+- Zero ads, zero telemetry, zero internet permission
+- Real-time procedural synth sound effects and haptic feedback
+- Direct touch gestures plus optional tactile arcade pad controls

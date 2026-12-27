@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="color-scheme" content="dark" />
+  <title>xGames — Classic Gameplay · Reimagined</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- HUB VIEW -->
+    <main id="hub-view" class="hub-view">
+      <header class="hub-header">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="28" height="28">
+              <rect x="12" y="4" width="11" height="11" rx="3" fill="#F38020" />
+              <rect x="2" y="16" width="11" height="11" rx="3" fill="#F38020" />
+              <rect x="14" y="16" width="11" height="11" rx="3" fill="#22D3EE" />
+              <rect x="25" y="16" width="9" height="11" rx="3" fill="#34D399" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-row">
+              <h1>xGames</h1>
+              <span class="badge-pill">6/6</span>
+            </div>
+            <p id="hub-mode-subtitle" class="subtitle">CLASSIC GAMEPLAY · PROGRESSIVE MODE</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="hub-sound-btn" type="button" class="icon-btn active" aria-label="Toggle Sound">🔊</button>
+          <button id="hub-settings-btn" type="button" class="icon-btn active" aria-label="Open Settings">⚙</button>
+        </div>
+      </header>
+
+      <section class="section-label">NOW PLAYING · REIMAGINED CLASSICS</section>
+      <section id="hub-grid" class="hub-grid" aria-label="Games Collection"></section>
+
+      <footer class="hub-footer">
+        <span>XGAMES HTML5 ENGINE v1.0 · HTTPS / GAME JOLT READY</span>
+        <span id="hub-total-runs" class="mono accent">0 RUNS</span>
+      </footer>
+    </main>
+
+    <!-- GAMEPLAY VIEW -->
+    <section id="game-view" class="game-view hidden" aria-label="Active Game">
+      <header class="game-topbar">
+        <button id="game-back-btn" type="button" class="icon-btn" aria-label="Back to Hub">←</button>
+        <div class="game-titles">
+          <h2 id="game-title">PRISM STACK</h2>
+          <p id="game-subtitle" class="subtitle">CLASSIC FALLING BLOCKS · REIMAGINED</p>
+        </div>
+        <div class="header-actions">
+          <button id="game-sound-btn" type="button" class="icon-btn active" aria-label="Toggle Sound">🔊</button>
+          <button id="game-pause-btn" type="button" class="icon-btn" aria-label="Pause Game">⏸</button>
+        </div>
+      </header>
+
+      <div id="game-hud" class="hud-strip"></div>
+
+      <div class="stage-wrap">
+        <canvas id="game-canvas"></canvas>
+      </div>
+
+      <p id="controls-hint" class="controls-hint"></p>
+    </section>
+  </div>
+
+  <!-- NATIVE MODAL: SETTINGS -->
+  <dialog id="settings-dialog" closedby="any" aria-labelledby="settings-title">
+    <div class="dialog-card">
+      <div class="dialog-header">
+        <div>
+          <p class="subtitle">XGAMES SETTINGS</p>
+          <h1 id="settings-title" class="dialog-heading">Difficulty &amp; Controls</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="icon-btn" aria-label="Close Settings">✕</button>
+        </form>
+      </div>
+
+      <div class="dialog-section">
+        <span class="field-label">DIFFICULTY MODE</span>
+        <div id="settings-diff-row" class="diff-row"></div>
+        <p id="settings-diff-desc" class="field-desc"></p>
+      </div>
+
+      <div id="settings-skills-box" class="skills-box"></div>
+
+      <div class="toggle-row">
+        <button id="settings-sfx-btn" type="button" class="toggle-chip">SFX: ON</button>
+        <button id="settings-haptics-btn" type="button" class="toggle-chip">VIBRATION: ON</button>
+      </div>
+
+      <button id="settings-reset-skills-btn" type="button" class="btn-secondary">RESET SKILL ADAPTATION</button>
+
+      <form method="dialog" class="dialog-footer">
+        <button type="submit" class="btn-primary" autofocus>DONE</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- NATIVE MODAL: PAUSE -->
+  <dialog id="pause-dialog" closedby="any" aria-labelledby="pause-title">
+    <div class="dialog-card">
+      <p class="subtitle center">PAUSED</p>
+      <h1 id="pause-title" class="dialog-heading center">PRISM STACK</h1>
+
+      <button id="pause-resume-btn" type="button" class="btn-primary" autofocus>RESUME</button>
+      <button id="pause-restart-btn" type="button" class="btn-secondary">RESTART RUN</button>
+
+      <div class="dialog-section">
+        <span class="field-label">DIFFICULTY</span>
+        <div id="pause-diff-row" class="diff-row"></div>
+        <p id="pause-diff-desc" class="field-desc"></p>
+      </div>
+
+      <button id="pause-exit-btn" type="button" class="btn-ghost">EXIT TO XGAMES HUB</button>
+    </div>
+  </dialog>
+
+  <!-- NATIVE MODAL: GAME OVER -->
+  <dialog id="gameover-dialog" closedby="closerequest" aria-labelledby="gameover-title">
+    <div class="dialog-card center-card">
+      <span id="go-record-badge" class="record-badge hidden">NEW HIGH SCORE</span>
+      <p class="subtitle center">RUN COMPLETE</p>
+      <h1 id="gameover-title" class="go-score mono">0</h1>
+      <p id="go-best-sub" class="field-desc center"></p>
+
+      <div id="go-stats-row" class="go-stats"></div>
+
+      <button id="go-again-btn" type="button" class="btn-primary" autofocus>PLAY AGAIN</button>
+      <button id="go-exit-btn" type="button" class="btn-secondary">BACK TO HUB</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

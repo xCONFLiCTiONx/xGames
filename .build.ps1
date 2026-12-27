@@ -73,8 +73,12 @@ try {
         }
 
         $assembleTask = if ($Configuration -eq "Release") { ":app:assembleRelease" } else { ":app:assembleDebug" }
+        $gradleArgs = @($assembleTask, "--no-watch-fs")
+        if ($Configuration -eq "Release") {
+            $gradleArgs += "-PdebugSignRelease"
+        }
         Write-Host "`n[2/2] Building APK ($assembleTask)..." -ForegroundColor Cyan
-        & $Gradlew $assembleTask --no-watch-fs
+        & $Gradlew @gradleArgs
         if ($LASTEXITCODE -ne 0) {
             throw "Gradle build failed with exit code $LASTEXITCODE"
         }
