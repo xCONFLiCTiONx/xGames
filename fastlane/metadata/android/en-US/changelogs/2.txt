@@ -1,4 +1,4 @@
-- Six complete playable classic arcade games in one offline app
-- Procedural synth audio and tuned haptic feedback
-- Dual touch gesture and tactile arcade pad controls
-- Prepared F-Droid release build configuration and Fastlane metadata
+xGames v1.1.0:
+- Complete 6-game reimagined classics launch pack: Prism Stack, Neon Serpent, Prism Breaker, Cyber Maze, Void Invaders, and Hex Sweeper
+- Adaptive Progressive Difficulty per game with Easy / Normal / Hard overrides
+- F-Droid reproducible release build compatibility (unsigned release default, stripped DependencyInfoBlock, Fastlane metadata)

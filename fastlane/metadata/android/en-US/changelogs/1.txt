@@ -1,0 +1,5 @@
+Initial release of xGames v1.0.0:
+- 6 reimagined classic games: Prism Stack, Neon Serpent, Prism Breaker, Cyber Maze, Void Invaders, and Hex Sweeper
+- Adaptive Progressive Difficulty per game with Easy / Normal / Hard overrides
+- Procedural AudioTrack synth sound effects and tactile haptic feedback
+- 100% offline, open-source (GPL-3.0-or-later), zero telemetry
