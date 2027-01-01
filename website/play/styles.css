@@ -277,13 +277,21 @@ body {
   color: var(--subtle);
 }
 
+.hub-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
 .hub-footer a {
-  color: inherit;
+  color: var(--muted);
   text-decoration: none;
+  transition: color 0.14s;
 }
 
 .hub-footer a:hover {
-  color: var(--text, #f4f4f5);
+  color: var(--accent-bright);
   text-decoration: underline;
 }
 

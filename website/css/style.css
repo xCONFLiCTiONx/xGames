@@ -364,6 +364,24 @@ h2 {
   gap: 12px;
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.site-footer a {
+  color: var(--muted);
+  font-weight: 600;
+  transition: color 0.14s;
+}
+
+.site-footer a:hover {
+  color: var(--accent-bright);
+  text-decoration: underline;
+}
+
 @media (max-width: 860px) {
   .hero-grid {
     grid-template-columns: 1fr;
