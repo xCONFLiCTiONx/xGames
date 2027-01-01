@@ -1,4 +1,4 @@
-﻿param(
+param(
     [switch]$Debug,
     [switch]$SkipTests,
     [switch]$Install,
