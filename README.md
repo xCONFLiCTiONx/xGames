@@ -106,3 +106,11 @@ Build, install, and launch directly on a connected Android device or emulator vi
 ```
 
 Additional flags: `-Install`, `-Launch`, `-NoBuild`, `-Device <serial>`, `-Configuration Debug`.
+
+---
+
+## Play xGames
+
+- **Play on itch.io:** https://xconflictionx.itch.io/xgames
+- **Official web version:** https://xgames.xconflictionx.cc/
+- **Source code:** https://github.com/xCONFLiCTiONx/xGames
