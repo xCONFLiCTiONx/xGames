@@ -1,6 +1,5 @@
-param(
-    [ValidateSet("Release", "Debug")]
-    [string]$Configuration = "Release",
+﻿param(
+    [switch]$Debug,
     [switch]$SkipTests,
     [switch]$Install,
     [switch]$Launch,
@@ -12,6 +11,7 @@ param(
 Clear-Host
 
 $ErrorActionPreference = "Stop"
+$Configuration = if ($Debug) { "Debug" } else { "Release" }
 $ProjectRoot = $PSScriptRoot
 $Gradlew = Join-Path $ProjectRoot "gradlew.bat"
 $AppId = "com.xgames"
@@ -94,13 +94,24 @@ try {
     Write-Host "`nBUILD VERIFIED!" -ForegroundColor Green
     Write-Host "APK: $($apkFile.FullName) ($sizeMb MB)" -ForegroundColor White
 
-    if ($Install -or $Launch) {
+    $explicit = $Install -or $Launch -or $Run -or [bool]$Device
+    $adb = $null
+    $targetSerial = $null
+    try {
         $adb = Resolve-AdbPath
         $targetSerial = Resolve-TargetDevice -AdbPath $adb -RequestedSerial $Device
+    } catch {
+        if ($explicit) { throw }
+        Write-Host "`nNo Android device attached — skipping install/launch." -ForegroundColor Yellow
+    }
+
+    if ($targetSerial) {
+        $doInstall = $Install -or $Run -or (-not $explicit)
+        $doLaunch  = $Launch -or $Run -or (-not $explicit)
         $model = (& $adb -s $targetSerial shell getprop ro.product.model 2>$null).Trim()
         Write-Host "`nTarget device: $targetSerial $(if ($model) { "($model)" })" -ForegroundColor Cyan
 
-        if ($Install) {
+        if ($doInstall) {
             Write-Host "Installing APK..." -ForegroundColor Cyan
             & $adb -s $targetSerial install -r $apkFile.FullName
             if ($LASTEXITCODE -ne 0) {
@@ -109,7 +120,7 @@ try {
             Write-Host "Installed successfully!" -ForegroundColor Green
         }
 
-        if ($Launch) {
+        if ($doLaunch) {
             Write-Host "Launching $MainActivity..." -ForegroundColor Cyan
             & $adb -s $targetSerial shell am start -n $MainActivity -a android.intent.action.MAIN -c android.intent.category.LAUNCHER
             if ($LASTEXITCODE -ne 0) {
